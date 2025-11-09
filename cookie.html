@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookie</title>
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f4f4f9;
+        color: #333;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h1 {
+        text-align: center;
+        color: #2b8a3e;
+        font-size: 2.5em;
+        margin-bottom: 20px;
+      }
+
+      h4 {
+        color: #2a4d69;
+        font-size: 1.8em;
+        margin-bottom: 10px;
+        border-bottom: 2px solid #2a4d69;
+        display: inline-block;
+        padding-bottom: 5px;
+      }
+
+      p {
+        line-height: 1.6;
+        font-size: 1.1em;
+        background-color: #e8f0f7;
+        padding: 15px;
+        border-left: 5px solid #2b8a3e;
+        box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      p br {
+        margin-bottom: 10px;
+      }
+
+      p:hover {
+        background-color: #d0e4f5;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Today we are learning about the cookie</h1>
+    <h4>What is Cookie?</h4>
+    <p id="paragraph">
+      A cookie is a small piece of data stored on a user's browser by a website
+      to track information about the user. <br />Cookies are used for purposes
+      like session management, personalization, and tracking user behavior.
+      <br />They can store user preferences, login details, and other data that
+      helps improve user experience. <br />Cookies typically have a name, value,
+      expiration date, and domain information, and they are sent with every HTTP
+      request to the same domain. <br />There are two types: session cookies
+      (deleted when the browser closes) and persistent cookies (stored until
+      expiration).
+    </p>
+    <h4>Pros</h4>
+    <p>
+      User Authentication: Cookies can store session identifiers, allowing users
+      to stay logged in across multiple pages <br />and visits without having to
+      re-enter credentials.
+    </p>
+    <p>
+      Shopping Carts: E-commerce sites use cookies to remember items added to a
+      shopping cart as users browse different pages.
+    </p>
+    <p>
+      User Preferences: Cookies can store user settings and preferences, such as
+      language choice or theme settings,<br />
+      to provide a personalized experience on subsequent visits.
+    </p>
+    <h4>Cons</h4>
+    <p>
+      Privacy Concerns: Cookies can be used to track user behavior, raising
+      concerns about privacy and data security.
+    </p>
+    <p>
+      Storage Limits: Cookies have size limits (typically around 4KB per
+      cookie), restricting the amount of data that can be stored.
+    </p>
+    <p>
+      Browser Compatibility: Different browsers may handle cookies differently,
+      which can lead to inconsistencies in functionality.
+    </p>
+    <h1>Cookie Value</h1>
+    <p id="cookieValue">Loading...</p>
+    <script>
+      document.cookie =
+        "username=dan; expires= 1 Nov 2026 00:00:00 GMT; path=/ ";
+      document.cookie =
+        "pw=hhaaqq; expires=Fri, 1 Jan 2026 00:00:00 GMT; path=/";
+      // Get the cookie value directly
+      let cookieString = document.cookie;
+      console.log(typeof cookieString); // Get all cookies as a string as "username=dan; sessionId=123"
+      let cookieValue = cookieString
+        .split(";") //["username=dan","pw=hhaaqq"].
+        .find((row) => row.startsWith("username="))
+        .split("=")[1]; //["username", "dan"] Extract [1]
+
+      // Display the cookie value
+      document.getElementById("cookieValue").textContent =
+        "Username: " + (cookieValue || "Cookie not found");
+    </script>
+  </body>
+</html>
